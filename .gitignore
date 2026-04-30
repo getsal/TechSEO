@@ -1,0 +1,34 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+!.env.*.example
+.venv/
+
+# Python/runtime caches
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*$py.class
+
+# OS and editor files
+.DS_Store
+.vscode/
+*.code-workspace
+
+# Local databases and persistence
+*.duckdb
+*.duckdb.wal
+*.sqlite
+*.sqlite3
+data/
+
+# Generated reports and crawler exports
+/reports/
+librecrawl_*.json
+librecrawl_*.csv
+hl_*.csv
+ips-isp_proxy*.csv
+
+# Local-only service config
+prometheus/*.local.yml

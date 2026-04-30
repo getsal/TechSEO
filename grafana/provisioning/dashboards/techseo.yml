@@ -1,0 +1,12 @@
+apiVersion: 1
+
+providers:
+  - name: TechSEO Dashboards
+    orgId: 1
+    folder: TechSEO
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 60
+    allowUiUpdates: true
+    options:
+      path: /etc/grafana/provisioning/dashboards

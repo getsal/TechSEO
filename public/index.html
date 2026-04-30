@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>TechSEO Intelligence Hub Implementation Report</title>
+        <meta name="description" content="A LibreCrawl-first technical SEO monitoring and audit project report.">
+        <link rel="stylesheet" href="style.css">
+    </head>
+      <body>
+        <main>
+            <article>
+                <h1>TechSEO Intelligence Hub Implementation Report</h1>
+                <div class="eyebrow">LibreCrawl-first Technical SEO Portfolio Project</div>
+                <div class="meta">Built as a lightweight public report for the TechSEO Intelligence Hub MVP.</div>
+                <h2>Project Context</h2>
+                <p>                This project was built in two days as a targeted portfolio response to a Technical SEO role that emphasizes crawlability, indexation, automation, dashboards, log/data analysis, and custom tooling. I also found a public post from Zan Ivanovic after most of the initial build was already underway, and it reinforced the same direction: a strong technical SEO workflow should not start and end with opening a standard crawler. The real value is in building the analysis, automation, and decision layer around the data.</p>
+            </p>
+            <img src="img/Pasted image 20260430150606.png" width="480">
+            <br>
+            <p>
+                At the same time, there was a practical constraint that made the timing oddly useful: my Screaming Frog license had expired, and renewing it was not the best option for this project. Rather than treating that as a blocker, I used it as a product constraint. LibreCrawl gave me a crawler foundation that is extensible, self-hostable, and better aligned with my current goal: build a custom monitoring and audit system that fits my own workflow instead of simply reproducing a desktop crawler export.
+            </p>
+            <img src="img/2026-04-LibreCrawl - Free Open-Sourc… Screaming Frog Alternative 1.png" width="480">
+            <br>
+            <p>The result is not meant to replace every mature feature in established SEO tools. It is meant to show that I can take crawler data, define my own data contract, build repeatable audit logic, expose operational dashboards, and leave a clear path toward a native LibreCrawl extension.</p>
+            <h2>Executive Summary</h2>
+            <p>
+                TechSEO Intelligence Hub is a technical SEO monitoring and audit layer built around LibreCrawl exports and future LibreCrawl plugin compatibility. The project was created to demonstrate a senior-level technical SEO workflow across crawlability, indexation, duplication, internal linking, international SEO, structured data, performance triage, and monitoring automation.
+            </p>
+            <img src="img/2026-04-LibreCrawl - SEO Spider 1.png" width="480">
+            <br>
+            <p>The first MVP imports LibreCrawl CSV, issue CSV, and full JSON exports, normalizes them into a plugin-compatible data contract, runs rule-based audits, stores the results in a local analytical database, and exports automation-ready JSON, CSV, and Markdown reports.</p>
+            <h2>Dashboard Choice</h2>
+            <br>
+            <img src="img/2026-04-TechSEO Command Center - Dashboards - Grafana.png" width="480">
+            <br>
+            <p>For the dashboard layer, I intentionally chose Grafana instead of Looker Studio, Power BI, or an Excel/Power Query workflow. There was no single complicated reason. Grafana simply fits the monitoring direction of this project better: it is lightweight, open source, good for recurring operational views, supports flexible queries and multiple datasource types, and is easy to connect to both API-style data and future time-series metrics.</p>
+            <p>There is also a smaller but real product reason: Grafana dashboards are visually clear, colorful, and enjoyable to use. That matters more than it may sound. A monitoring product is more likely to be used regularly if it feels fast, readable, and engaging rather than like another spreadsheet export.</p>
+            <p>The current dashboards are already implemented, including an executive overview, domain health, issue explorer, indexation-style views, monitoring tables, and Prometheus-ready metrics. However, the current crawl should be treated as a pipeline validation run rather than a final SEO conclusion. The first crawl still contains a large number of unfetched or partially evaluated URLs, so some issue counts reflect crawl coverage limitations rather than confirmed site defects.</p>
+            <p>For that reason, the next step is to improve crawl stability through the Linux server setup, proxy/VPN routing where appropriate, and clearer fetch-state classification before using the dashboard as final evidence for SEO recommendations.</p>
+            <h2>Why LibreCrawl Was Selected</h2>
+            <p>LibreCrawl was selected over a traditional Screaming Frog-centered workflow because it is better aligned with the long-term direction of this project:</p>
+            <ul>
+                <li>
+                    <strong>Extensibility:</strong><br>
+                    LibreCrawl is open source and supports a browser-side plugin model. This makes it possible to build custom technical SEO analysis views instead of being limited to predefined exports or external post-processing.
+                </li>
+                <li>
+                    <strong>Automation potential:</strong><br>
+                    LibreCrawl exposes structured crawl data and an API-oriented workflow, which fits scheduled monitoring, server-side crawls, and integration with automation platforms such as n8n, Make, Zapier, and MCP-based workflows.
+                </li>
+                <li>
+                    <strong>Large-site direction:</strong><br>
+                    LibreCrawl is designed as a modern web application with attention to memory profiling, virtual scrolling, multi-session usage, and self-hosted operation. This makes it a stronger foundation for high-URL-count monitoring than a desktop-only workflow.
+                </li>
+                <li>
+                    <strong>Data ownership:</strong><br>
+                    Running the crawler on owned infrastructure keeps crawl data, competitive analysis, and future monitoring history under direct control.
+                </li>
+                <li>
+                    <strong>Plugin future:</strong><br>
+                    The ability to add custom tabs and analysis logic creates a path from an external Python audit layer into a native LibreCrawl plugin.
+                </li>
+            </ul>
+            <p>Screaming Frog remains a mature and widely used technical SEO crawler, and familiarity with Screaming Frog CLI is still valuable. However, for this project the goal is not only to run audits, but to build a reusable monitoring product. LibreCrawl is a better fit for that product direction because it can be extended, hosted, and automated more naturally.</p>
+            <h2>Current Operating Model</h2>
+            <img src="img/2026-04-TechSEO Command Center - Dashboards - Grafana 1.png" width="480">
+            <br>
+            <p>The current crawl workflow is already server-oriented. LibreCrawl is run from a Linux server at home, and crawl exports are used as the input for the TechSEO Intelligence Hub analysis layer.</p>
+            <p>This setup is intentionally close to the future production model:</p>
+            <ol>
+                <li>A Linux server runs LibreCrawl for selected domains.</li>
+                <li>LibreCrawl exports CSV, issue CSV, and full JSON crawl data.</li>
+                <li>TechSEO Intelligence Hub imports the exported data.</li>
+                <li>Audit rules generate findings, domain health scores, and executive summaries.</li>
+                <li>Reports are exported for dashboards, LLM-assisted triage, and automation workflows.</li>
+                <li>Future scheduled jobs can run the same process periodically across a portfolio of domains.</li>
+            </ol>
+            <p>The local Linux server model is important because it proves that the workflow is not dependent on manual desktop crawling. It can evolve into a recurring monitoring system that runs independently and produces consistent outputs.</p>
+            <h2>Product Direction</h2>
+            <p>The MVP is intentionally implemented as an external audit application before becoming a LibreCrawl plugin. This keeps the architecture practical while preserving the plugin path.</p>
+            <p>The system has three layers:</p>
+            <ul>
+                <li>
+                    <strong>LibreCrawl data layer:</strong><br>
+                    crawl execution, URL discovery, link extraction, issue extraction, and raw exports.
+                </li>
+                <li>
+                    <strong>TechSEO intelligence layer:</strong><br>
+                    normalization, rule evaluation, scoring, trend-ready summaries, and automation outputs.
+                </li>
+                <li>
+                    <strong>Presentation and automation layer:</strong><br>
+                    Grafana dashboards, JSON summaries for workflow tools, Markdown briefs for human review, and future LibreCrawl plugin tabs.
+                </li>
+            </ul>
+            <p>This separation makes the project easier to maintain. The same audit rules can run against historical exports, scheduled server crawls, or eventually live LibreCrawl plugin data.</p>
+            <h2>Senior Technical SEO Capabilities Demonstrated</h2>
+            <img src="img/instead of guessing what Google sees.png" width="480">
+            <br>
+            <p>The project maps directly to recurring senior technical SEO responsibilities:</p>
+            <ul>
+                <li>
+                    <strong>Crawlability and indexation:</strong><br>
+                    HTTP status, canonical, robots directives, noindex, nofollow, and crawl error detection.
+                </li>
+                <li>
+                    <strong>Duplication:</strong><br>
+                    duplicate title, meta description, H1, canonical consolidation, and thin-content candidates.
+                </li>
+                <li>
+                    <strong>Architecture and internal linking:</strong><br> 
+                    internal link graph analysis, broken internal links, link placement, and orphan candidates.
+                </li>
+                <li>
+                    <strong>International SEO:</strong><br>
+                    language and hreflang self-reference validation.
+                </li>
+                <li>
+                    <strong>Structured data:</strong><br> 
+                    JSON-LD and schema.org detection with future page-type validation.
+                </li>
+                <li>
+                    <strong>Performance triage:</strong><br>
+                    response time and page size as first-pass indicators, with PageSpeed Insights and CrUX planned as enrichment sources.
+                </li>
+                <li>
+                    <strong>Dashboard migration:</strong><br>
+                    replacing manual Excel and Power Query reporting with repeatable database-backed exports and Grafana-ready tables.
+                </li>
+                <li>
+                    <strong>Automation:</strong><br>
+                    JSON and Markdown outputs suitable for workflow tools and LLM-assisted prioritization.
+                </li>
+            </ul>
+            <h2>Future Expansion</h2>
+            <img src="img/crawl_monster.png" width="480">
+            <p>The next phase should focus on scheduled monitoring and tighter LibreCrawl integration:</p>
+            <ul>
+                <li>Run scheduled crawls on the Linux server.</li>
+                <li>Add a LibreCrawl API adapter for crawl start, status polling, and export retrieval.</li>
+                <li>Store historical crawl runs for trend analysis.</li>
+                <li>Add PageSpeed Insights or CrUX enrichment for Core Web Vitals.</li>
+                <li>Add server log imports to compare crawl behavior with search engine bot activity.</li>
+                <li>Create a native LibreCrawl JavaScript plugin tab using the existing plugin contract.</li>
+                <li>Add notification workflows for high-severity changes, such as sudden noindex spikes, broken template links, hreflang regressions, or response-time degradation.</li>
+            </ul>
+            <h2>Conclusion</h2>
+            <p>TechSEO Intelligence Hub is not only a report generator. It is the foundation for a self-hosted technical SEO monitoring product. LibreCrawl provides the extensible crawler base, the Linux server provides an automation-ready execution environment, and the Python audit layer provides the domain-specific intelligence needed to turn crawl data into prioritized technical SEO action.</p>
+        </article>
+    </main>
+</body>
+</html>

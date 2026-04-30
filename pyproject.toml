@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "techseo-intelligence-hub"
+version = "0.1.0"
+description = "LibreCrawl-based technical SEO audit hub with plugin-compatible rule outputs."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "duckdb>=1.0.0",
+  "fastapi>=0.110.0",
+  "uvicorn>=0.27.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0"]
+
+[project.scripts]
+techseo = "techseo_intelligence.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,31 @@
+{
+  "title": "TechSEO Intelligence Hub",
+  "tags": ["techseo", "librecrawl", "migration"],
+  "timezone": "browser",
+  "panels": [
+    {
+      "title": "Executive Overview",
+      "description": "URL count, finding count, error/warning split, and average health score."
+    },
+    {
+      "title": "Domain Health",
+      "description": "Domain-level health score, HTTP errors, indexability issues, and average response time."
+    },
+    {
+      "title": "Issue Explorer",
+      "description": "Filterable table over findings by severity, category, rule, and URL."
+    },
+    {
+      "title": "Internal Links",
+      "description": "Broken internal links, target status distribution, placement split, and orphan candidates."
+    },
+    {
+      "title": "International SEO",
+      "description": "Language, hreflang, and self-reference alerts."
+    },
+    {
+      "title": "Performance",
+      "description": "Slow response and page size distribution before PageSpeed/CrUX enrichment."
+    }
+  ]
+}

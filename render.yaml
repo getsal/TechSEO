@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: techseo-intelligence-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: PYTHONPATH=src TECHSEO_DB_PATH=techseo.duckdb uvicorn techseo_intelligence.api.app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: TECHSEO_DB_PATH
+        value: techseo.duckdb

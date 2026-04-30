@@ -1,0 +1,30 @@
+{
+  "weights": {
+    "error": 8,
+    "warning": 3,
+    "info": 1
+  },
+  "thresholds": {
+    "slow_response_ms": 2000,
+    "thin_content_words": 250,
+    "large_page_bytes": 1000000
+  },
+  "rules": {
+    "status_error": true,
+    "missing_canonical": true,
+    "canonical_different": true,
+    "noindex": true,
+    "nofollow": true,
+    "missing_title": true,
+    "duplicate_title": true,
+    "duplicate_meta_description": true,
+    "duplicate_h1": true,
+    "thin_content": true,
+    "missing_hreflang_self_reference": true,
+    "missing_structured_data": true,
+    "slow_response": true,
+    "large_page": true,
+    "broken_internal_link": true,
+    "orphan_candidate": true
+  }
+}
